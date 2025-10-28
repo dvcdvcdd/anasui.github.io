@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameTopUp - Top Up Game Terpercaya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #f97316;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), #3b82f6);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 50px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+        }
+
+        /* Top Up Form */
+        .topup-form {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .select-game {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .game-option {
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .game-option:hover {
+            border-color: var(--primary);
+        }
+
+        .game-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+
+        .game-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .nominal-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .nominal-btn {
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nominal-btn:hover,
+        .nominal-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .custom-nominal {
+            margin-top: 15px;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .payment-option {
+            flex: 1;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: var(--secondary);
+        }
+
+        .payment-option.selected {
+            border-color: var(--secondary);
+            background-color: rgba(249, 115, 22, 0.05);
+        }
+
+        .payment-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #ea580c;
+        }
+
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .game-info {
+            padding: 20px;
+        }
+
+        .game-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .game-price {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .payment-methods {
+                flex-direction: column;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">GameTopUp</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#topup">Top Up</a></li>
+                    <li><a href="#games">Games</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="#" class="btn-primary">Login/Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Top Up Game Tercepat & Mudah</h1>
+            <p>Dapatkan voucher game favoritmu dalam hitungan detik dengan proses yang aman dan cepat</p>
+            <a href="#topup" class="btn-primary">Mulai Top Up Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Top Up Form -->
+            <section id="topup" class="topup-form">
+                <h2 style="text-align: center; margin-bottom: 30px;">Form Top Up</h2>
+                
+                <div class="form-group">
+                    <label for="username">Username / ID Game</label>
+                    <input type="text" id="username" class="form-control" placeholder="Masukkan username atau ID game Anda">
+                </div>
+
+                <div class="form-group">
+                    <label>Pilih Game</label>
+                    <div class="select-game">
+                        <div class="game-option selected" data-game="mobile-legends">
+                            <i class="fas fa-mobile-alt game-icon"></i>
+                            <span>Mobile Legends</span>
+                        </div>
+                        <div class="game-option" data-game="free-fire">
+                            <i class="fas fa-fire game-icon"></i>
+                            <span>Free Fire</span>
+                        </div>
+                        <div class="game-option" data-game="pubg-mobile">
+                            <i class="fas fa-crosshairs game-icon"></i>
+                            <span>PUBG Mobile</span>
+                        </div>
+                        <div class="game-option" data-game="arena-of-valor">
+                            <i class="fas fa-shield-alt game-icon"></i>
+                            <span>Arena of Valor</span>
+                        </div>
+                        <div class="game-option" data-game="lazada">
+                            <i class="fas fa-shopping-bag game-icon"></i>
+                            <span>Lazada</span>
+                        </div>
+                        <div class="game-option" data-game="shopee">
+                            <i class="fas fa-shopping-cart game-icon"></i>
+                            <span>Shopee</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nominal Top Up</label>
+                    <div class="nominal-options">
+                        <button class="nominal-btn active" data-value="10000">Rp 10.000</button>
+                        <button class="nominal-btn" data-value="20000">Rp 20.000</button>
+                        <button class="nominal-btn" data-value="50000">Rp 50.000</button>
+                        <button class="nominal-btn" data-value="100000">Rp 100.000</button>
+                        <button class="nominal-btn" data-value="200000">Rp 200.000</button>
+                        <button class="nominal-btn" data-value="500000">Rp 500.000</button>
+                    </div>
+                    <div class="custom-nominal">
+                        <input type="number" class="form-control" placeholder="Nominal custom" id="custom-nominal">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Metode Pembayaran</label>
+                    <div class="payment-methods">
+                        <div class="payment-option selected" data-payment="ovo">
+                            <i class="fab fa-opencart payment-icon"></i>
+                            <span>OVO</span>
+                        </div>
+                        <div class="payment-option" data-payment="gopay">
+                            <i class="fab fa-paypal payment-icon"></i>
+                            <span>GoPay</span>
+                        </div>
+                        <div class="payment-option" data-payment="dana">
+                            <i class="fas fa-wallet payment-icon"></i>
+                            <span>DANA</span>
+                        </div>
+                        <div class="payment-option" data-payment="bank">
+                            <i class="fas fa-university payment-icon"></i>
+                            <span>Bank Transfer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="submit-btn">Konfirmasi Top Up</button>
+            </section>
+
+            <!-- Popular Games -->
+            <section id="games" class="games-section">
+                <div class="section-title">
+                    <h2>Game Populer</h2>
+                    <p>Pilih game favorit Anda dan top up sekarang!</p>
+                </div>
+                
+                <div class="games-grid">
+                    <div class="game-card">
+                        <img src="https://picsum.photos/seed/mlbb/300/180.jpg" alt="Mobile Legends" class="game-image">
+                        <div class="game-info">
+                            <div class="game-name">Mobile Legends</div>
+                            <div class="game-price">Rp 10.000 - Rp 1.000.000</div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <img src="https://picsum.photos/seed/freefire/300/180.jpg" alt="Free Fire" class="game-image">
+                        <div class="game-info">
+                            <div class="game-name">Free Fire</div>
+                            <div class="game-price">Rp 10.000 - Rp 1.000.000</div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <img src="https://picsum.photos/seed/pubgm/300/180.jpg" alt="PUBG Mobile" class="game-image">
+                        <div class="game-info">
+                            <div class="game-name">PUBG Mobile</div>
+                            <div class="game-price">Rp 10.000 - Rp 1.000.000</div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <img src="https://picsum.photos/seed/aov/300/180.jpg" alt="Arena of Valor" class="game-image">
+                        <div class="game-info">
+                            <div class="game-name">Arena of Valor</div>
+                            <div class="game-price">Rp 10.000 - Rp 1.000.000</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GameTopUp</h3>
+                    <p>Platform top up game terpercaya dengan harga terbaik dan transaksi cepat.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Menu</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#topup">Top Up</a></li>
+                        <li><a href="#games">Games</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Cara Top Up</a></li>
+                        <li><a href="#">Pertanyaan Umum</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat dan Ketentuan</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak Kami</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Jalan Contoh No. 123, Jakarta</li>
+                        <li><i class="fas fa-phone"></i> +62 21-1234-5678</li>
+                        <li><i class="fas fa-envelope"></i> support@gametopup.id</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 GameTopUp. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Game selection functionality
+        document.querySelectorAll('.game-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.game-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Nominal selection functionality
+        document.querySelectorAll('.nominal-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.nominal-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById('custom-nominal').value = '';
+            });
+        });
+
+        // Custom nominal input
+        document.getElementById('custom-nominal').addEventListener('input', function() {
+            if(this.value !== '') {
+                document.querySelectorAll('.nominal-btn').forEach(btn => btn.classList.remove('active'));
+            }
+        });
+
+        // Payment method selection
+        document.querySelectorAll('.payment-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Submit button action
+        document.querySelector('.submit-btn').addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            const selectedGame = document.querySelector('.game-option.selected span').textContent;
+            const selectedPayment = document.querySelector('.payment-option.selected span').textContent;
+            const selectedNominal = document.querySelector('.nominal-btn.active') ? 
+                                   document.querySelector('.nominal-btn.active').dataset.value : 
+                                   document.getElementById('custom-nominal').value;
+
+            if(!username || !selectedNominal) {
+                alert('Silakan lengkapi semua field!');
+                return;
+            }
+
+            // Simulate successful transaction
+            alert(`Terima kasih! Top up ${selectedNominal} untuk ${selectedGame} melalui ${selectedPayment} berhasil diproses.`);
+        });
+    </script>
+</body>
+</html>
